@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sony Alpha Studio - Remote Control & Parameter Suite</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="sony-theme">
+    <!-- Top Control Bar -->
+    <header class="studio-header">
+        <div class="header-left">
+            <div class="brand-badge">
+                <span class="alpha-logo">α</span>
+                <div class="brand-text">
+                    <span class="brand-title">SONY ALPHA STUDIO</span>
+                    <span class="brand-sub">PRO TETHER & REMOTE SUITE v4.5</span>
+                </div>
+            </div>
+            <div class="connection-status-pill connected-sim" id="connectionPill">
+                <span class="status-dot"></span>
+                <span class="status-text" id="statusText">SIMULATOR ACTIVE</span>
+            </div>
+        </div>
+
+        <div class="header-center">
+            <div class="camera-model-selector">
+                <i class="fa-solid fa-camera"></i>
+                <select id="cameraModelSelect">
+                    <option value="ILCE-7M4">Sony α7 IV (ILCE-7M4)</option>
+                    <option value="ILCE-7SM3">Sony α7S III (ILCE-7SM3)</option>
+                    <option value="ILCE-6700">Sony α6700 (ILCE-6700)</option>
+                    <option value="ZV-E10M2">Sony ZV-E10 II</option>
+                    <option value="ILME-FX3">Sony Cinema Line FX3</option>
+                    <option value="GENERIC-PTP">Sony USB PTP Device (Auto Detect)</option>
+                </select>
+            </div>
+
+            <!-- Cam Link 4K / Video Capture Selector -->
+            <div class="camera-model-selector video-input-selector" title="Nguồn Video Capture (Cam Link 4K / HDMI)">
+                <i class="fa-solid fa-video text-cyan"></i>
+                <select id="videoInputSelect">
+                    <option value="simulator">Live Simulator Mode</option>
+                    <option value="camlink">Cam Link 4K / USB Video Capture</option>
+                </select>
+            </div>
+
+            <div class="mode-dial-bar">
+                <button class="mode-btn active" data-mode="M">M</button>
+                <button class="mode-btn" data-mode="A">A</button>
+                <button class="mode-btn" data-mode="S">S</button>
+                <button class="mode-btn" data-mode="P">P</button>
+                <button class="mode-btn" data-mode="AUTO">AUTO</button>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="stat-badge" title="Dung lượng pin máy ảnh">
+                <i class="fa-solid fa-battery-three-quarters battery-icon"></i>
+                <span id="batteryVal">84%</span>
+            </div>
+            <div class="stat-badge" title="Thẻ nhớ SD - Số lượng ảnh còn lại">
+                <i class="fa-solid fa-sd-card sd-icon"></i>
+                <span id="cardVal">RAW 1,420 / 64GB</span>
+            </div>
+            <button class="btn btn-ai" id="btnOpenAiAssistant" title="Mở Trợ lý AI & Thư viện Template">
+                <i class="fa-solid fa-wand-magic-sparkles text-gold"></i>
+                <span>Trợ Lý AI & Template</span>
+            </button>
+            <button class="btn btn-connect" id="btnConnectUsb">
+                <i class="fa-brands fa-usb"></i>
+                <span>Kết nối USB PTP</span>
+            </button>
+            <button class="btn btn-icon" id="btnToggleSim" title="Chuyển đổi Giả lập / USB Thật">
+                <i class="fa-solid fa-sliders"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Application Workspace -->
+    <main class="studio-workspace">
+
+        <!-- Left Sidebar: Shooting Modes & Profile Settings -->
+        <aside class="sidebar-left">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <i class="fa-solid fa-sliders"></i>
+                    <h3>DRIVE & FOCUS MODES</h3>
+                </div>
+                <div class="control-group">
+                    <label class="group-label">Drive Mode (Chế độ chụp)</label>
+                    <div class="btn-grid grid-3">
+                        <button class="select-btn active" data-drive="single" title="Chụp phát một"><i class="fa-solid fa-camera"></i> Single</button>
+                        <button class="select-btn" data-drive="burst-hi" title="Chụp liên tiếp tốc độ cao Hi+"><i class="fa-solid fa-burst"></i> Hi+</button>
+                        <button class="select-btn" data-drive="timer-10" title="Hẹn giờ 10 giây"><i class="fa-solid fa-stopwatch"></i> 10s Timer</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="group-label">Focus Mode (Chế độ lấy nét)</label>
+                    <div class="btn-grid grid-3">
+                        <button class="select-btn active" data-af="AF-C"><i class="fa-solid fa-crosshairs"></i> AF-C</button>
+                        <button class="select-btn" data-af="AF-S"><i class="fa-solid fa-bullseye"></i> AF-S</button>
+                        <button class="select-btn" data-af="MF"><i class="fa-solid fa-hand"></i> MF</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="group-label">Metering Mode (Đo sáng)</label>
+                    <div class="btn-grid grid-2">
+                        <button class="select-btn active" data-meter="multi"><i class="fa-solid fa-border-all"></i> Multi (Nhiều vùng)</button>
+                        <button class="select-btn" data-meter="spot"><i class="fa-solid fa-circle-dot"></i> Spot (Điểm)</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-header">
+                    <i class="fa-solid fa-film"></i>
+                    <h3>PICTURE PROFILE (CẤU HÌNH MÀU)</h3>
+                </div>
+                <div class="profile-selector">
+                    <button class="profile-card active" data-profile="standard">
+                        <div class="profile-name">Standard</div>
+                        <div class="profile-desc">Màu chuẩn Sony sắc nét</div>
+                    </button>
+                    <button class="profile-card" data-profile="scinetone">
+                        <div class="profile-name">S-Cinetone</div>
+                        <div class="profile-desc">Màu điện ảnh Cinema FX9/FX3</div>
+                    </button>
+                    <button class="profile-card" data-profile="slog3">
+                        <div class="profile-name">S-Log3 / S-Gamut3.Cine</div>
+                        <div class="profile-desc">Dynamic range tối đa cho hậu kỳ</div>
+                    </button>
+                    <button class="profile-card" data-profile="vivid">
+                        <div class="profile-name">Vivid / Creative Look</div>
+                        <div class="profile-desc">Màu rực rỡ, độ tương phản cao</div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-header">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <h3>QUICK PRESETS</h3>
+                </div>
+                <div class="preset-list">
+                    <button class="preset-pill" id="presetStudioPortrait">
+                        <i class="fa-solid fa-user"></i> Studio Portrait (f/1.4 - 1/200s - ISO 100)
+                    </button>
+                    <button class="preset-pill" id="presetCinematicVideo">
+                        <i class="fa-solid fa-video"></i> Cinematic Video 24fps (f/2.8 - 1/50s - S-Log3)
+                    </button>
+                    <button class="preset-pill" id="presetAstroNight">
+                        <i class="fa-solid fa-moon"></i> Night Astro (f/1.8 - 15s - ISO 3200)
+                    </button>
+                    <button class="preset-pill" id="presetActionSports">
+                        <i class="fa-solid fa-bolt"></i> Sports Action (f/2.8 - 1/2000s - ISO 800)
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Column: Viewfinder Canvas & Live Monitor -->
+        <section class="viewfinder-section">
+            <div class="viewfinder-hud">
+                <div class="hud-header">
+                    <div class="hud-left">
+                        <span class="live-rec-badge" id="recBadge"><i class="fa-solid fa-circle"></i> LIVE STREAM</span>
+                        <span class="aspect-badge" id="aspectBadge">3:2 FULL FRAME</span>
+                        <span class="resolution-badge">4K UHD 60FPS</span>
+                    </div>
+
+                    <div class="hud-tools">
+                        <button class="hud-tool-btn active" id="btnToggleGrid" title="Bật/Tắt Lưới khung hình 3x3"><i class="fa-solid fa-table-cells"></i> Grid</button>
+                        <button class="hud-tool-btn" id="btnTogglePeaking" title="Bật/Tắt Focus Peaking (Tô sáng viền nét)"><i class="fa-solid fa-wand-magic"></i> Peaking</button>
+                        <button class="hud-tool-btn" id="btnToggleZebra" title="Bật/Tắt Cảnh báo cháy sáng (Zebra Striping)"><i class="fa-solid fa-stripe"></i> Zebra</button>
+                        <button class="hud-tool-btn" id="btnToggleAnamorphic" title="Khung hình Điện ảnh 2.39:1"><i class="fa-solid fa-crop-simple"></i> 2.39:1</button>
+                    </div>
+                </div>
+
+                <!-- Canvas Render Stage -->
+                <div class="canvas-wrapper" id="canvasWrapper">
+                    <video id="liveVideoFeed" autoplay playsinline muted></video>
+                    <canvas id="viewfinderCanvas" width="1280" height="853"></canvas>
+                    
+                    <!-- HUD Overlays -->
+                    <div class="hud-overlay-grid grid-visible" id="gridOverlay">
+                        <div class="grid-line v1"></div>
+                        <div class="grid-line v2"></div>
+                        <div class="grid-line h1"></div>
+                        <div class="grid-line h2"></div>
+                    </div>
+
+                    <div class="anamorphic-guides" id="anamorphicOverlay">
+                        <div class="guide-bar top-bar"></div>
+                        <div class="guide-bar bottom-bar"></div>
+                    </div>
+
+                    <div class="af-target-box" id="afTargetBox">
+                        <div class="af-corner tl"></div>
+                        <div class="af-corner tr"></div>
+                        <div class="af-corner bl"></div>
+                        <div class="af-corner br"></div>
+                        <span class="af-text">EYE AF ACTIVE</span>
+                    </div>
+
+                    <!-- Flash Burst Overlay -->
+                    <div class="flash-overlay" id="flashOverlay"></div>
+                </div>
+
+                <!-- Viewfinder Footer Info Bar -->
+                <div class="hud-footer">
+                    <div class="ev-meter-wrapper">
+                        <span class="ev-label">EXPOSURE METER (EV)</span>
+                        <div class="ev-scale">
+                            <span class="ev-num">-3</span>
+                            <span class="ev-num">-2</span>
+                            <span class="ev-num">-1</span>
+                            <span class="ev-tick zero">0</span>
+                            <span class="ev-num">+1</span>
+                            <span class="ev-num">+2</span>
+                            <span class="ev-num">+3</span>
+                            <div class="ev-needle" id="evNeedle" style="left: 50%;"></div>
+                        </div>
+                        <span class="ev-val-display" id="evValDisplay">0.0 EV</span>
+                    </div>
+
+                    <div class="dof-calc-display">
+                        <span class="dof-label"><i class="fa-solid fa-eye"></i> BOKEH / DOF:</span>
+                        <span class="dof-value" id="dofValDisplay">Sharp Depth of Field (f/8.0)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shutter Trigger & Quick Actions -->
+            <div class="action-deck">
+                <div class="shutter-trigger-box">
+                    <button class="shutter-btn" id="btnShutterTrigger">
+                        <div class="shutter-inner">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>CHỤP ĐƠN (SHUTTER)</span>
+                        </div>
+                    </button>
+                    <button class="shutter-btn rec-btn" id="btnVideoRec">
+                        <div class="shutter-inner">
+                            <i class="fa-solid fa-circle"></i>
+                            <span id="recBtnText">QUAY VIDEO (REC)</span>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="quick-timer-box">
+                    <button class="btn btn-secondary" id="btnTimelapseStart">
+                        <i class="fa-solid fa-clock-rotate-left"></i> Chụp Timelapse (Interval)
+                    </button>
+                    <button class="btn btn-secondary" id="btnAFTrigger">
+                        <i class="fa-solid fa-crosshairs"></i> Ép lấy nét (AF-ON)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Control Deck: Exposure Triad & Parameters -->
+        <aside class="sidebar-right">
+            <!-- Exposure Triad Dials -->
+            <div class="panel-card exposure-card">
+                <div class="panel-header">
+                    <i class="fa-solid fa-circle-nodes"></i>
+                    <h3>EXPOSURE TRIAD (BỘ BA PHƠI SÁNG)</h3>
+                </div>
+
+                <!-- Aperture Dial -->
+                <div class="dial-control-box">
+                    <div class="dial-header">
+                        <div class="dial-title">
+                            <span class="param-symbol">f/</span>
+                            <span class="param-name">Khẩu độ (Aperture)</span>
+                        </div>
+                        <span class="param-val" id="apertureVal">f/2.8</span>
+                    </div>
+                    <input type="range" class="custom-range" id="apertureSlider" min="0" max="10" step="1" value="4">
+                    <div class="tick-labels">
+                        <span>f/1.4</span>
+                        <span>f/2.8</span>
+                        <span>f/5.6</span>
+                        <span>f/11</span>
+                        <span>f/22</span>
+                    </div>
+                </div>
+
+                <!-- Shutter Speed Dial -->
+                <div class="dial-control-box">
+                    <div class="dial-header">
+                        <div class="dial-title">
+                            <span class="param-symbol">SS</span>
+                            <span class="param-name">Tốc độ màn trập</span>
+                        </div>
+                        <span class="param-val" id="shutterVal">1/250s</span>
+                    </div>
+                    <input type="range" class="custom-range" id="shutterSlider" min="0" max="14" step="1" value="7">
+                    <div class="tick-labels">
+                        <span>30s</span>
+                        <span>1/4s</span>
+                        <span>1/250s</span>
+                        <span>1/2000s</span>
+                        <span>1/8000s</span>
+                    </div>
+                </div>
+
+                <!-- ISO Sensitivity Dial -->
+                <div class="dial-control-box">
+                    <div class="dial-header">
+                        <div class="dial-title">
+                            <span class="param-symbol">ISO</span>
+                            <span class="param-name">Độ nhạy ISO</span>
+                        </div>
+                        <span class="param-val" id="isoVal">100</span>
+                    </div>
+                    <input type="range" class="custom-range" id="isoSlider" min="0" max="10" step="1" value="1">
+                    <div class="tick-labels">
+                        <span>ISO 50</span>
+                        <span>100</span>
+                        <span>800</span>
+                        <span>6400</span>
+                        <span>51200</span>
+                    </div>
+                </div>
+
+                <!-- Exposure Compensation -->
+                <div class="dial-control-box">
+                    <div class="dial-header">
+                        <div class="dial-title">
+                            <span class="param-symbol">EV</span>
+                            <span class="param-name">Bù trừ phơi sáng</span>
+                        </div>
+                        <span class="param-val" id="evCompVal">0.0 EV</span>
+                    </div>
+                    <input type="range" class="custom-range" id="evCompSlider" min="-3" max="3" step="0.3" value="0">
+                </div>
+            </div>
+
+            <!-- Color & White Balance Panel -->
+            <div class="panel-card">
+                <div class="panel-header">
+                    <i class="fa-solid fa-temperature-half"></i>
+                    <h3>WHITE BALANCE (CÂN BẰNG TRẮNG)</h3>
+                </div>
+                <div class="btn-grid grid-3">
+                    <button class="wb-btn active" data-wb="AWB"><i class="fa-solid fa-wand-magic"></i> AWB</button>
+                    <button class="wb-btn" data-wb="5500K"><i class="fa-solid fa-sun"></i> 5500K</button>
+                    <button class="wb-btn" data-wb="3200K"><i class="fa-solid fa-lightbulb"></i> 3200K</button>
+                </div>
+                <div class="kelvin-slider-box">
+                    <div class="slider-row">
+                        <span>Nhiệt độ màu:</span>
+                        <span class="kelvin-display" id="kelvinVal">5500K</span>
+                    </div>
+                    <input type="range" class="custom-range kelvin-range" id="kelvinSlider" min="2500" max="9900" step="100" value="5500">
+                </div>
+            </div>
+
+            <!-- Lens Zoom & Focus Controls -->
+            <div class="panel-card">
+                <div class="panel-header">
+                    <i class="fa-solid fa-expand"></i>
+                    <h3>LENS & FOCUS CONTROL</h3>
+                </div>
+                <div class="slider-row-group">
+                    <div class="slider-row">
+                        <span>Tiêu cự (Focal Length):</span>
+                        <span class="val-tag" id="focalVal">50mm FE F1.4 GM</span>
+                    </div>
+                    <input type="range" class="custom-range" id="focalSlider" min="16" max="200" step="1" value="50">
+
+                    <div class="slider-row margin-top">
+                        <span>Khoảng cách lấy nét:</span>
+                        <span class="val-tag" id="focusDistVal">1.5m</span>
+                    </div>
+                    <input type="range" class="custom-range" id="focusDistSlider" min="0.3" max="10" step="0.1" value="1.5">
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Bottom Analytics & Photo Gallery Drawer -->
+    <footer class="studio-footer">
+        <div class="footer-tabs">
+            <button class="footer-tab active" id="tabHistogram"><i class="fa-solid fa-chart-column"></i> LIVE RGB HISTOGRAM & WAVEFORM</button>
+            <button class="footer-tab" id="tabGallery"><i class="fa-solid fa-images"></i> TETHERED PHOTO GALLERY (<span id="photoCount">0</span>)</button>
+        </div>
+
+        <div class="footer-content">
+            <!-- RGB Histogram & Waveform view -->
+            <div class="footer-pane active" id="paneHistogram">
+                <div class="analytics-container">
+                    <div class="chart-box">
+                        <span class="chart-title">RGB HISTOGRAM (256 BINS)</span>
+                        <canvas id="histogramCanvas" width="400" height="110"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <span class="chart-title">LUMINANCE WAVEFORM MONITOR</span>
+                        <canvas id="waveformCanvas" width="400" height="110"></canvas>
+                    </div>
+                    <div class="shot-info-summary">
+                        <div class="info-metric">
+                            <span class="metric-label">CURRENT SHOT SETTINGS</span>
+                            <span class="metric-val" id="summaryShootingInfo">f/2.8 | 1/250s | ISO 100 | 50mm | 5500K</span>
+                        </div>
+                        <div class="info-metric">
+                            <span class="metric-label">DYNAMIC RANGE CALCULATED</span>
+                            <span class="metric-val text-green" id="summaryDRInfo">14.8 Stops (Full Frame Sensor)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photo Gallery View -->
+            <div class="footer-pane" id="paneGallery">
+                <div class="gallery-scroll" id="galleryContainer">
+                    <div class="empty-gallery-msg" id="emptyGalleryMsg">
+                        <i class="fa-solid fa-camera-retro"></i>
+                        <span>Chưa có ảnh chụp tethered. Nhấn nút "CHỤP ĐƠN" hoặc phím [Space] để chụp ảnh đầu tiên!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Assistant & Template Studio Modal -->
+    <div class="modal-backdrop" id="aiAssistantModal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header ai-modal-header">
+                <div class="modal-title-group">
+                    <i class="fa-solid fa-wand-magic-sparkles text-gold icon-spin"></i>
+                    <div>
+                        <h3>SONY ALPHA AI ASSISTANT & TEMPLATE STUDIO</h3>
+                        <span class="modal-subtitle">Tự động phân tích nhu cầu & tối ưu hóa bộ ba phơi sáng theo thuật toán Sony Studio Pro</span>
+                    </div>
+                </div>
+                <button class="modal-close" id="btnCloseAiModal">&times;</button>
+            </div>
+
+            <div class="modal-body ai-modal-body">
+                <!-- Top AI Prompt Engine -->
+                <div class="ai-prompt-section">
+                    <label class="group-label"><i class="fa-solid fa-brain"></i> NHẬP NGHỆ THUẬT NHAU CẦU CHỤP / QUAY PHIM CỦA BẠN (NATURAL LANGUAGE):</label>
+                    <div class="ai-input-wrapper">
+                        <input type="text" id="aiPromptInput" placeholder="Ví dụ: 'Tôi muốn chụp chân dung ngoài trời xóa phông mịn da ban đêm ánh sáng yếu'..." autocomplete="off">
+                        <button class="btn btn-ai-apply" id="btnAnalyzePrompt">
+                            <i class="fa-solid fa-bolt"></i> Phân Tích & Áp Dụng Thông Số AI
+                        </button>
+                    </div>
+
+                    <!-- Quick Prompt Suggestions -->
+                    <div class="quick-tags-wrapper">
+                        <span class="tags-label">Gợi ý nhanh:</span>
+                        <button class="prompt-tag-pill" data-prompt="Quay bài giảng khóa học chuyên gia S-Cinetone nét căng">📚 Quay bài giảng chuyên gia Masterclass</button>
+                        <button class="prompt-tag-pill" data-prompt="Chụp chân dung xóa phông xóa phông mịn da studio">👤 Chân dung studio xóa phông</button>
+                        <button class="prompt-tag-pill" data-prompt="Quay phim cinematic màu phim S-Cinetone ban đêm">🎬 Quay phim Cinematic S-Cinetone</button>
+                        <button class="prompt-tag-pill" data-prompt="Chụp dải ngân hà đêm phơi sáng 15 giây">🌃 Chụp phơi sáng dải ngân hà</button>
+                        <button class="prompt-tag-pill" data-prompt="Chụp thể thao xe đua tốc độ cao 1/2000s">⚡ Thể thao chuyển động nhanh</button>
+                        <button class="prompt-tag-pill" data-prompt="Chụp sản phẩm thực phẩm nét căng f/8.0">🍱 Sản phẩm/món ăn nét căng</button>
+                    </div>
+                </div>
+
+                <!-- AI Reasoning Result Output Box -->
+                <div class="ai-result-card" id="aiResultCard" style="display: none;">
+                    <div class="result-header">
+                        <i class="fa-solid fa-circle-check text-green"></i>
+                        <span>KẾT QUẢ TỐI ƯU HÓA THÔNG SỐ BỞI TRỢ LÝ AI:</span>
+                    </div>
+                    <div class="ai-param-grid" id="aiResultGrid">
+                        <!-- Filled dynamically by JS -->
+                    </div>
+                    <div class="ai-rationale-box" id="aiRationaleText">
+                        <!-- Rationale text -->
+                    </div>
+                </div>
+
+                <!-- Template Library Grid -->
+                <div class="templates-section">
+                    <h4 class="section-title"><i class="fa-solid fa-layer-group"></i> THƯ VIỆN KỊCH BẢN CHỤP MẪU (PRESET TEMPLATES STUDIO)</h4>
+                    <div class="template-cards-grid">
+                        <div class="template-card" id="tplStudioPortrait">
+                            <div class="tpl-badge">Chân dung</div>
+                            <div class="tpl-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+                            <div class="tpl-title">Studio Beauty & Portrait</div>
+                            <div class="tpl-desc">Chụp chân dung studio bokeh mờ phông, màu da hồng hào tự nhiên.</div>
+                            <div class="tpl-params-pill">f/1.4 | 1/250s | ISO 100 | 5500K</div>
+                        </div>
+
+                        <div class="template-card" id="tplCinematicMovie">
+                            <div class="tpl-badge badge-red">Quay phim</div>
+                            <div class="tpl-icon"><i class="fa-solid fa-film"></i></div>
+                            <div class="tpl-title">Cinematic Movie / Vlog</div>
+                            <div class="tpl-desc">Quay video chuẩn điện ảnh 24fps, màu S-Cinetone FX3/FX9.</div>
+                            <div class="tpl-params-pill">f/2.8 | 1/50s | ISO 200 | 4500K</div>
+                        </div>
+
+                        <div class="template-card" id="tplNightAstro">
+                            <div class="tpl-badge badge-blue">Đêm / Phơi sáng</div>
+                            <div class="tpl-icon"><i class="fa-solid fa-moon"></i></div>
+                            <div class="tpl-title">Night Astro & Galaxy</div>
+                            <div class="tpl-desc">Phơi sáng 15 giây chụp dải ngân hà, khử nhiễu cảm biến S-Log3.</div>
+                            <div class="tpl-params-pill">f/1.8 | 15s | ISO 3200 | 3800K</div>
+                        </div>
+
+                        <div class="template-card" id="tplSportsAction">
+                            <div class="tpl-badge badge-orange">Thể thao</div>
+                            <div class="tpl-icon"><i class="fa-solid fa-bolt"></i></div>
+                            <div class="tpl-title">High-Speed Sports</div>
+                            <div class="tpl-desc">Bắt dính khoảnh khắc xe đua/thể thao tốc độ cao 1/2000s + Hi+ Burst.</div>
+                            <div class="tpl-params-pill">f/2.8 | 1/2000s | ISO 800 | 5600K</div>
+                        </div>
+
+                        <div class="template-card" id="tplCommercialFood">
+                            <div class="tpl-badge badge-green">Thương mại</div>
+                            <div class="tpl-icon"><i class="fa-solid fa-utensils"></i></div>
+                            <div class="tpl-title">Commercial Product & Food</div>
+                            <div class="tpl-desc">Chụp sản phẩm/món ăn độ nét cao f/8.0 chi tiết sắc nét toàn bộ.</div>
+                            <div class="tpl-params-pill">f/8.0 | 1/125s | ISO 100 | 5200K</div>
+                        </div>
+
+                        <div class="template-card" id="tplGoldenLandscape">
+                            <div class="tpl-badge badge-gold">Phong cảnh</div>
+                            <div class="tpl-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+                            <div class="tpl-title">Golden Hour Landscape</div>
+                            <div class="tpl-desc">Chụp phong cảnh bình minh/hoàng hôn rực rỡ, dynamic range cao.</div>
+                            <div class="tpl-params-pill">f/11 | 1/60s | ISO 100 | 6500K</div>
+                        </div>
+
+                        <div class="template-card" id="tplLivePodcast">
+                            <div class="tpl-badge badge-purple">Livestream</div>
+                            <div class="tpl-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                            <div class="tpl-title">Live Podcast & Sales Stream</div>
+                            <div class="tpl-desc">Livestream bán hàng/Podcast xóa phông nhẹ, da tươi tắn sáng đẹp.</div>
+                            <div class="tpl-params-pill">f/2.0 | 1/60s | ISO 400 | 4800K</div>
+                        </div>
+
+                        <div class="template-card" id="tplStreetMonochrome">
+                            <div class="tpl-badge badge-gray">Đen trắng</div>
+                            <div class="tpl-icon"><i class="fa-solid fa-camera"></i></div>
+                            <div class="tpl-title">Fine Art Monochrome</div>
+                            <div class="tpl-desc">Nhiếp ảnh đường phố đen trắng cổ điển, độ tương phản ấn tượng.</div>
+                            <div class="tpl-params-pill">f/4.0 | 1/500s | ISO 400 | B&W</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo EXIF Inspector Modal -->
+    <div class="modal-backdrop" id="exifModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-circle-info"></i> EXIF DATA INSPECTOR</h3>
+                <button class="modal-close" id="btnCloseExif">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-img-col">
+                    <img src="" id="exifModalImg" alt="Captured Photo">
+                </div>
+                <div class="modal-info-col" id="exifDetails">
+                    <!-- EXIF tags filled by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
